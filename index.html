@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivek Rajawat — Full Stack MERN & AI Developer</title>
+  <meta name="description" content="Full Stack MERN Developer specializing in Generative AI, scalable systems, and modern web experiences." />
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FONTS — Change these in Google Fonts if you want different typography
+       Current: Syne (headings) + DM Sans (body) + Space Mono (code/labels)
+  ═══════════════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon (optional: replace with your own .ico or .png) -->
+  <!-- <link rel="icon" type="image/png" href="assets/favicon.png" /> -->
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CURSOR GLOW — follows mouse (desktop only)
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAVIGATION
+       Edit: nav-logo text, nav links labels, CTA button text
+  ═══════════════════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">VR<span class="logo-dot">.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#ai-section" class="nav-link">AI Systems</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#learning" class="nav-link">Learning</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-nav">Let's Talk ↗</a>
+        <!-- Hamburger for mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#projects" class="mob-link">Projects</a></li>
+        <li><a href="#ai-section" class="mob-link">AI Systems</a></li>
+        <li><a href="#skills" class="mob-link">Skills</a></li>
+        <li><a href="#learning" class="mob-link">Learning</a></li>
+        <li><a href="#resume" class="mob-link">Resume</a></li>
+        <li><a href="#contact" class="mob-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO SECTION
+       Edit: hero-badge text, h1 lines, hero-sub paragraph, button texts
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <!-- Particle canvas (animated by script.js) -->
+    <canvas id="heroCanvas"></canvas>
+
+    <!-- Decorative grid overlay -->
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <!-- Status badge -->
+      <div class="hero-badge" data-reveal>
+        <span class="badge-pulse"></span>
+        Available for opportunities
+      </div>
+
+      <!-- Main heading — edit each .hero-line separately -->
+      <h1 class="hero-title" data-reveal data-delay="100">
+        <span class="hero-line">Vivek Rajawat</span>
+        <span class="hero-line gradient-text">Full Stack MERN</span>
+        <span class="hero-line">& AI Developer</span>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="hero-sub" data-reveal data-delay="200">
+        Building <em>scalable</em> and <em>intelligent</em> systems — where the JavaScript ecosystem meets Generative AI to create production-grade, impactful experiences.
+      </p>
+
+      <!-- Typewriter tags -->
+      <div class="hero-tags" data-reveal data-delay="300">
+        <span class="htag">#MERN Stack</span>
+        <span class="htag htag-accent">#Generative AI</span>
+        <span class="htag">#DSA</span>
+        <span class="htag">#System Design</span>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-actions" data-reveal data-delay="400">
+        <a href="#projects" class="btn btn-primary">
+          <span>View Projects</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="#resume" class="btn btn-ghost">Download Resume</a>
+      </div>
+    </div>
+
+    <!-- Hero scroll indicator -->
+    <div class="hero-scroll-hint">
+      <div class="scroll-line-wrap"><div class="scroll-line-inner"></div></div>
+      <span>Scroll</span>
+    </div>
+
+    <!-- Hero floating stats (bottom right) -->
+    <div class="hero-float-stats">
+      <div class="hstat"><span class="hstat-num">10+</span><span class="hstat-label">Projects</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-num">∞</span><span class="hstat-label">Problems Solved</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ABOUT STRIP — quick identity bar
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="about-strip" data-reveal>
+    <div class="strip-inner">
+      <div class="strip-item">
+        <span class="strip-icon">⚡</span>
+        <span>JavaScript Ecosystem</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-icon">🧠</span>
+        <span>Generative AI</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-icon">🌐</span>
+        <span>MERN Stack</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-icon">🔥</span>
+        <span>Problem Solving</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-icon">🏗</span>
+        <span>System Design</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PROJECTS SECTION
+       All project data is in script.js → PROJECTS array
+       Add/edit projects there; this HTML doesn't change
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="projects" class="section">
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// selected work</p>
+        <h2 class="section-title">Projects That <span class="gradient-text">Ship</span></h2>
+        <p class="section-desc">Real-world systems built with intent scalable architecture, clean APIs, and production mindset.</p>
+      </div>
+
+      <!-- Project cards injected by script.js -->
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       AI SYSTEMS SECTION
+       AI card data is in script.js → AI_CARDS array
+  ═══════════════════════════════════════════════════════════ -->
+  <!-- <section id="ai-section" class="section section-dark">
+    <div class="ai-bg-glow"></div>
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// intelligence layer</p>
+        <h2 class="section-title">AI Systems <span class="gradient-text">&amp; Learning</span></h2>
+        <p class="section-desc">Generative AI is the paradigm shift of our era. I build systems that think, analyze, and augment human capability using modern LLM tooling.</p>
+      </div> -->
+
+      <!-- AI cards injected by script.js -->
+      <!-- <div class="ai-grid" id="aiGrid"></div>
+    </div>
+  </section> -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SKILLS SECTION
+       Skill data is in script.js → SKILLS object
+       Easily add/remove skills or categories there
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="skills" class="section">
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// tech stack</p>
+        <h2 class="section-title">Skills <span class="gradient-text">&amp; Arsenal</span></h2>
+        <p class="section-desc">The JavaScript ecosystem is home base with Generative AI at the core. Everything else orbits around building intelligent, scalable products.</p>
+      </div>
+
+      <!-- Skills injected by script.js -->
+      <div id="skillsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LEARNING / ROADMAP SECTION
+       Data is in script.js → LEARNING array
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="learning" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// always building</p>
+        <h2 class="section-title">Learning <span class="gradient-text">Roadmap</span></h2>
+        <p class="section-desc">Constant growth. The stack never stops evolving neither do I.</p>
+      </div>
+
+      <div class="learning-grid" id="learningGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RESUME SECTION
+       Edit: resume-name, resume-role, download link href
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="resume" class="section">
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// credentials</p>
+        <h2 class="section-title">Resume</h2>
+      </div>
+
+      <div class="resume-card" data-reveal>
+        <div class="resume-left">
+          <div class="resume-avatar">VR</div>
+          <div>
+            <!-- ★ EDIT YOUR NAME & ROLE HERE -->
+            <div class="resume-name">Vivek Rajawat</div>
+            <div class="resume-role">Full Stack MERN Developer · Generative AI Specialist · DSA Enthusiast</div>
+            <div class="resume-tags">
+              <span class="rtag">JavaScript</span>
+              <span class="rtag">React</span>
+              <span class="rtag">Node.js</span>
+              <span class="rtag">MongoDB</span>
+              <span class="rtag rtag-ai">Generative AI</span>
+            </div>
+          </div>
+        </div>
+        <div class="resume-right">
+          <!-- ★ REPLACE href="#" WITH YOUR ACTUAL RESUME PDF LINK -->
+          <a href="#" class="btn btn-primary" download>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download PDF
+          </a>
+          <!-- ★ REPLACE href="#" WITH YOUR RESUME PREVIEW LINK -->
+          <a href="#" class="btn btn-ghost" target="_blank">Preview Online</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONTACT SECTION
+       Edit email, GitHub, LinkedIn, Twitter links below
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="contact" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// get in touch</p>
+        <h2 class="section-title">Let's Build <span class="gradient-text">Together</span></h2>
+        <p class="section-desc">Open to full-time roles, freelance projects, and collaboration on interesting problems.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left: links -->
+        <div class="contact-left" data-reveal>
+          <p class="contact-intro">Whether you have an idea, a role, or just want to talk tech — my inbox is open.</p>
+
+          <div class="contact-links">
+            <!-- ★ EDIT YOUR EMAIL -->
+            <a href="mailto:vivekrajawat2005@gmail.com" class="clink">
+              <span class="clink-icon">✉</span>
+              <div><span class="clink-label">Email</span><span class="clink-val">vivekrajawat2005@gmail.com</span></div>
+              <span class="clink-arrow">→</span>
+            </a>
+
+            <!-- ★ EDIT YOUR GITHUB -->
+            <a href="https://github.com/vivekrajawat" target="_blank" class="clink">
+              <span class="clink-icon">⌥</span>
+              <div><span class="clink-label">GitHub</span><span class="clink-val">github.com/vivek1rajawat</span></div>
+              <span class="clink-arrow">→</span>
+            </a>
+
+            <!-- ★ EDIT YOUR LINKEDIN -->
+            <a href="https://www.linkedin.com/in/vivek-singh-rajawat-38664028a/" target="_blank" class="clink">
+              <span class="clink-icon">↗</span>
+              <div><span class="clink-label">LinkedIn</span><span class="clink-val">linkedin.com/in/vivekrajawat</span></div>
+              <span class="clink-arrow">→</span>
+            </a>
+
+            <!-- ★ EDIT YOUR TWITTER / X -->
+            <a href="https://x.com/vivek1rajawat" target="_blank" class="clink">
+              <span class="clink-icon">✦</span>
+              <div><span class="clink-label">Twitter / X</span><span class="clink-val">@vivekrajawat</span></div>
+              <span class="clink-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: message form -->
+        <div class="contact-form-wrap" data-reveal data-delay="150">
+          <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Name</label>
+                <input class="form-input" type="text" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input class="form-input" type="email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input class="form-input" type="text" name="subject" placeholder="What's this about?" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-input form-textarea" name="message" placeholder="Tell me about your project or idea..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="form-success" id="formSuccess">✓ Message sent! I'll get back to you soon.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+       Edit copyright name, tagline, social links
+  ═══════════════════════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">VR<span class="logo-dot">.</span></span>
+        <!-- ★ EDIT COPYRIGHT TEXT -->
+        <span class="footer-copy">© 2026 Vivek Rajawat. Crafted with intent.</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-tech">MERN · Generative AI · DevOps · System Design</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
