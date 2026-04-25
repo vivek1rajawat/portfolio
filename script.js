@@ -64,6 +64,20 @@ const PROJECTS = [
     sourceLink: "https://github.com/vivek1rajawat/resumeAi.git"        // ★ Replace with your GitHub repo URL
   },
   {
+  name: "CollabCode Live",
+  desc: "A scalable real time collaborative code editor enabling multiple users to edit and sync code simultaneously across devices. Implemented low latency communication using Socket.io, containerized the full-stack application with Docker, and deployed on AWS ECS behind an Application Load Balancer to ensure high availability, fault tolerance, and production-grade scalability.",
+  stack: ["React", "Node.js", "Express", "Socket.io", "Docker", "AWS ECS", "Elastic Load Balancer"],
+  tags: [
+    { label: "★ Featured", cls: "tag-amber" },
+    { label: "WebSockets", cls: "tag-green" },
+    { label: "Cloud", cls: "tag-violet" },
+    { label: "Full Stack", cls: "tag-cyan" }
+  ],
+  featured: true,
+  liveLink: "http://docker-aws-alb-1169688528.ap-northeast-1.elb.amazonaws.com",
+  sourceLink: "https://github.com/vivek1rajawat/DockerAws.git"
+},
+  {
   name: "Crypto Tracker",
   desc: "React-based cryptocurrency tracking app with live price data, interactive charts, and real-time market insights using external APIs. Includes search, filtering, and a clean responsive UI.",
   stack: ["React", "REST API", "Chart.js", "CSS"],
