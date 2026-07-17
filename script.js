@@ -55,7 +55,6 @@ const PROJECTS = [
     desc: "Intelligent resume parsing and analysis platform powered by Generative AI. Upload any resume and get structured insights, skill gap analysis, ATS scoring, and personalized improvement recommendations, all in seconds.",
     stack: ["React", "Node.js", "Express", "OpenAI API", "MongoDB", "JWT Auth"],
     tags: [
-      { label: "★ Featured", cls: "tag-amber" },
       { label: "Gen AI", cls: "tag-violet" },
       { label: "Full Stack", cls: "tag-cyan" }
     ],
@@ -64,18 +63,16 @@ const PROJECTS = [
     sourceLink: "https://github.com/vivek1rajawat/resumeAi.git"        // ★ Replace with your GitHub repo URL
   },
   {
-  name: "CollabCode Live",
-  desc: "A scalable real time collaborative code editor enabling multiple users to edit and sync code simultaneously across devices. Implemented low latency communication using Socket.io, containerized the full-stack application with Docker, and deployed on AWS ECS behind an Application Load Balancer to ensure high availability, fault tolerance, and production-grade scalability.",
-  stack: ["React", "Node.js", "Express", "Socket.io", "Docker", "AWS ECS", "Elastic Load Balancer"],
+  name: "FocusOS",
+  desc: "A full-stack MERN productivity platform unifying Kanban task management, goal tracking, notes, calendar, and analytics behind JWT-authenticated sessions. Integrated KAI, an autonomous AI agent (Groq/Llama 3.3 70B with automatic fallback) that manages real tasks and goals via LLM function-calling, grounded in live database IDs to prevent hallucinated actions. Built a drag-and-drop Kanban board, a Recharts analytics dashboard, and native PDF export.",
+  stack: ["React", "Node.js", "Express", "MongoDB", "Groq/Llama 3.3 70B", "JWT Auth", "Recharts"],
   tags: [
-    { label: "★ Featured", cls: "tag-amber" },
-    { label: "WebSockets", cls: "tag-green" },
-    { label: "Cloud", cls: "tag-violet" },
+    { label: "AI Agent", cls: "tag-violet" },
     { label: "Full Stack", cls: "tag-cyan" }
   ],
   featured: true,
-  liveLink: "http://docker-aws-alb-1169688528.ap-northeast-1.elb.amazonaws.com",
-  sourceLink: "https://github.com/vivek1rajawat/DockerAws.git"
+  liveLink: "https://focus-os-iota.vercel.app/login",
+  sourceLink: "https://github.com/vivek1rajawat/FocusOS.git"
 },
   {
   name: "Crypto Tracker",
@@ -117,32 +114,32 @@ const PROJECTS = [
    ─────────────────────────────────────────────────────────────────*/
 const AI_CARDS = [
   {
-    icon: "📄",
-    title: "Resume Analyzer — Flagship AI Project",
-    desc: "My headline AI project. Uses LLMs to extract structured data from uploaded resumes, providing skill gap analysis, ATS compatibility scoring, personalized improvement suggestions, and role-match percentages. Built end-to-end with a React frontend, Node.js API layer, and OpenAI API integration.",
+    icon: "🧩",
+    title: "KAI — Autonomous Agent inside FocusOS",
+    desc: "My headline AI project. KAI is an autonomous agent (Groq/Llama 3.3 70B with automatic fallback) that manages a user's real tasks and goals through LLM function-calling — grounded in live database IDs so it acts on real records instead of hallucinating them. It plans, calls tools, and executes multi-step actions inside a production Kanban + goals platform.",
     flagship: true,
-    model: "GPT-4o / LangChain",
+    model: "Groq / Llama 3.3 70B",
     details: [
-      { label: "Input",    val: "PDF / DOCX Resume" },
-      { label: "Output",   val: "Structured JSON + AI Insights" },
-      { label: "Stack",    val: "React + Node.js + OpenAI API" },
+      { label: "Pattern",  val: "LLM Function-Calling / Tool Use" },
+      { label: "Grounding", val: "Live DB IDs — no hallucinated actions" },
+      { label: "Stack",    val: "React + Node.js + MongoDB" },
       { label: "Status",   val: "✓ Shipped & Live" },
-      { label: "Feature",  val: "ATS Scoring + Skill Gap Analysis" },
-      { label: "Pattern",  val: "RAG + Prompt Engineering" },
+      { label: "Resilience", val: "Automatic model fallback" },
+      { label: "Scope",    val: "Tasks, Goals, Notes, Analytics" },
     ]
+  },
+  {
+    icon: "📄",
+    title: "Resume Analyzer AI",
+    desc: "A 4-stage pipeline — input → backend API → AI response parsing → structured UI output — that turns raw resume text into role-specific improvement recommendations, tailored interview questions, and a rewritten resume draft using the OpenAI API.",
+    flagship: false,
+    model: "OpenAI API",
+    details: []
   },
   {
     icon: "🧠",
     title: "Generative AI — Core Focus",
-    desc: "Working deeply with LLMs, prompt engineering, retrieval-augmented generation (RAG), and building production-ready AI features integrated into full-stack applications.",
-    flagship: false,
-    model: "",
-    details: []
-  },
-  {
-    icon: "⚡",
-    title: "AI-Powered APIs",
-    desc: "Designing and deploying scalable backend APIs that integrate seamlessly with AI models — from OpenAI and Anthropic to open-source LLMs via Ollama.",
+    desc: "Prompt engineering, LLM function-calling & agentic tool use, LangChain basics, and RAG pipelines — applied to production full-stack applications, not just demos.",
     flagship: false,
     model: "",
     details: []
@@ -162,33 +159,48 @@ const AI_CARDS = [
                "" = normal card
    ─────────────────────────────────────────────────────────────────*/
 const SKILLS = {
-  "JavaScript Ecosystem — Core": [
-    { icon: "🟨", name: "JavaScript",    type: "core" },
-    { icon: "⚛",  name: "React.js",      type: "core" },
+  "Languages & Frontend": [
+    { icon: "🟨", name: "JavaScript (ES6+)", type: "core" },
+    { icon: "⚛",  name: "React.js",          type: "core" },
+    { icon: "🔴", name: "Redux Toolkit",      type: "core" },
+    { icon: "🔷", name: "TanStack Query",     type: "core" },
+    { icon: "🧭", name: "React Router",       type: "core" },
+    { icon: "🎨", name: "Tailwind CSS",       type: "core" },
+    { icon: "🎞",  name: "Framer Motion",      type: "core" },
+    { icon: "📄", name: "HTML5 / CSS3",       type: "core" },
+  ],
+  "Backend & APIs": [
     { icon: "🟢", name: "Node.js",       type: "core" },
-    { icon: "🍃", name: "MongoDB",       type: "core" },
     { icon: "🚂", name: "Express.js",   type: "core" },
-    { icon: "📘", name: "TypeScript",   type: "core" },
-    { icon: "🔴", name: "Redux",         type: "core" },
-    { icon: "⚡", name: "Next.js",       type: "core" },
+    { icon: "📡", name: "REST API Design", type: "core" },
+    { icon: "🔐", name: "JWT Authentication", type: "core" },
+    { icon: "🔄", name: "Socket.io (WebSockets)", type: "core" },
+    { icon: "🔑", name: "bcrypt",        type: "core" },
+    { icon: "🍃", name: "MongoDB",       type: "core" },
+    { icon: "🧬", name: "Mongoose",      type: "core" },
   ],
-  "Generative AI — Core": [
-    { icon: "🤖", name: "OpenAI API",    type: "core-ai" },
-    { icon: "🦜", name: "LangChain",     type: "core-ai" },
-    { icon: "🔍", name: "RAG Pipelines", type: "core-ai" },
-    { icon: "💬", name: "Prompt Eng.",   type: "core-ai" },
-    // { icon: "🛠",  name: "Ollama / OSS",  type: "core-ai" },
-    { icon: "📊", name: "Embeddings",    type: "core-ai" },
+  "Generative AI": [
+    { icon: "🤖", name: "OpenAI-Compatible APIs", type: "core-ai" },
+    { icon: "💬", name: "Prompt Engineering",     type: "core-ai" },
+    { icon: "🧩", name: "LLM Function-Calling",   type: "core-ai" },
+    { icon: "🦜", name: "LangChain Basics",       type: "core-ai" },
+    { icon: "🔍", name: "RAG Pipelines",          type: "core-ai" },
   ],
-  "Tools & Infrastructure": [
-    { icon: "🐳", name: "Docker",        type: "" },
-    { icon: "🔧", name: "Git & GitHub",  type: "" },
-    { icon: "🛢",  name: "SQL / MySQL",   type: "" },
-    { icon: "🔄", name: "Socket.io",     type: "" },
-    { icon: "⚡", name: "Redis",         type: "" },
-    { icon: "📡", name: "REST APIs",     type: "" },
-    { icon: "🔐", name: "JWT / Auth",    type: "" },
-    { icon: "📊", name: "Postman",       type: "" },
+  "DevOps, Cloud & Tools": [
+    { icon: "🐳", name: "Docker",              type: "" },
+    { icon: "☁",  name: "AWS ECS",              type: "" },
+    { icon: "⚖",  name: "Elastic Load Balancer", type: "" },
+    { icon: "🔁", name: "GitHub Actions (CI/CD)", type: "" },
+    { icon: "▲",  name: "Vercel",               type: "" },
+    { icon: "🚀", name: "Render",               type: "" },
+    { icon: "🔧", name: "Git & GitHub",         type: "" },
+    { icon: "📮", name: "Postman",              type: "" },
+  ],
+  "Core CS": [
+    { icon: "🧮", name: "Data Structures & Algorithms", type: "" },
+    { icon: "🏛",  name: "Object-Oriented Programming",  type: "" },
+    { icon: "🗄",  name: "DBMS",                          type: "" },
+    { icon: "🐧", name: "Linux CLI",                     type: "" },
   ],
 };
 
@@ -211,8 +223,8 @@ const LEARNING = [
     status: "Active",
     statusCls: "status-active",
     stateClass: "",
-    desc: "Grinding LeetCode consistently. Strong foundation in arrays, linked lists, trees, graphs, and dynamic programming patterns. Targeting top product companies.",
-    progress: 50,
+    desc: "Deepening DSA fundamentals ahead of technical interviews — arrays, linked lists, trees, graphs, and dynamic programming patterns, alongside distributed-systems fundamentals.",
+    progress: 55,
     progressCls: "fill-green",
   },
   {
@@ -220,21 +232,58 @@ const LEARNING = [
     status: "Learning",
     statusCls: "status-learning",
     stateClass: "learning-state",
-    desc: "Deep-diving into distributed systems, load balancing, database sharding, caching strategies (Redis), message queues, and microservice architecture patterns.",
-    progress: 38,
+    desc: "Load balancing, caching strategies, microservice patterns, and scalable web application fundamentals.",
+    progress: 35,
     progressCls: "fill-cyan",
   },
   {
-    title: "DevOps & Cloud",
+    title: "Backend & Data",
     status: "Learning",
     statusCls: "status-learning",
     stateClass: "learning-state",
-    desc: "Exploring Docker, Kubernetes basics, CI/CD pipelines with GitHub Actions, and AWS fundamentals (EC2, S3, Lambda) to ship systems that truly scale.",
-    progress: 25,
+    desc: "Redis for caching and pub/sub patterns, MySQL for relational data modeling alongside MongoDB.",
+    progress: 30,
     progressCls: "fill-violet",
+  },
+  {
+    title: "Cloud — AWS",
+    status: "Planned",
+    statusCls: "status-queued",
+    stateClass: "learning-state",
+    desc: "EC2, S3, and Lambda fundamentals, building on existing hands-on experience with AWS ECS and Elastic Load Balancer.",
+    progress: 20,
+    progressCls: "fill-cyan",
   },
 ];
 
+
+/* ─────────────────────────────────────────────────────────────────
+   A5. EDUCATION & BEYOND DATA
+   ★ Reuses the ai-card visual style for a consistent look.
+   ─────────────────────────────────────────────────────────────────*/
+const EDUCATION = [
+  {
+    icon: "🎓",
+    title: "Bachelor of Engineering — Electronics & Communication",
+    desc: "Cambridge Institute of Technology, Bengaluru, India. CGPA: 7.93/10. Expected Graduation: 2027. Final-year student targeting MERN Full-Stack Developer roles.",
+    flagship: true,
+    model: "",
+    details: [
+      { label: "Degree",   val: "BE, Electronics & Communication Engg." },
+      { label: "CGPA",     val: "7.93 / 10" },
+      { label: "Graduation", val: "Expected 2027" },
+      { label: "Focus",    val: "MERN Full-Stack + Generative AI" },
+    ]
+  },
+  {
+    icon: "♟",
+    title: "Chess — College Tournament Champion",
+    desc: "College Tournament Champion (#1) with All-India level experience. Drawn to the strategic depth of the game — the same pattern-recognition and forward-planning mindset carries directly into system design and debugging.",
+    flagship: false,
+    model: "",
+    details: []
+  },
+];
 
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -258,6 +307,7 @@ function renderProjects() {
     const srcLinkHTML   = p.sourceLink ? `<a href="${p.sourceLink}" class="card-link secondary" target="_blank">Source ↗</a>` : "";
 
     card.innerHTML = `
+      <div class="card-spotlight"></div>
       <div class="card-inner">
         <div class="card-top">
           <div class="card-badge-row">
@@ -306,6 +356,7 @@ function renderAICards() {
 
     if (c.flagship) {
       card.innerHTML = `
+        <div class="card-spotlight"></div>
         <div class="ai-card-inner">
           <div>
             <div class="ai-card-icon">${c.icon}</div>
@@ -317,8 +368,52 @@ function renderAICards() {
         </div>`;
     } else {
       card.innerHTML = `
+        <div class="card-spotlight"></div>
         <div class="ai-card-icon">${c.icon}</div>
         ${modelHTML}
+        <div class="ai-card-title">${c.title}</div>
+        <div class="ai-card-desc">${c.desc}</div>`;
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+
+/* B2b. RENDER EDUCATION & BEYOND ──────────────────────────────────*/
+function renderEducation() {
+  const grid = document.getElementById("educationGrid");
+  if (!grid) return;
+
+  EDUCATION.forEach((c, i) => {
+    const card = document.createElement("div");
+    card.className = `ai-card${c.flagship ? " ai-flagship" : ""}`;
+    card.setAttribute("data-reveal", "");
+    card.style.transitionDelay = `${i * 0.1}s`;
+
+    const detailsHTML = c.details && c.details.length
+      ? `<div class="ai-details-grid">${c.details.map(d => `
+          <div class="ai-detail">
+            <div class="ai-detail-label">${d.label}</div>
+            <div class="ai-detail-val">${d.val}</div>
+          </div>`).join("")}</div>`
+      : "";
+
+    if (c.flagship) {
+      card.innerHTML = `
+        <div class="card-spotlight"></div>
+        <div class="ai-card-inner">
+          <div>
+            <div class="ai-card-icon">${c.icon}</div>
+            <div class="ai-card-title">${c.title}</div>
+            <div class="ai-card-desc">${c.desc}</div>
+          </div>
+          <div>${detailsHTML}</div>
+        </div>`;
+    } else {
+      card.innerHTML = `
+        <div class="card-spotlight"></div>
+        <div class="ai-card-icon">${c.icon}</div>
         <div class="ai-card-title">${c.title}</div>
         <div class="ai-card-desc">${c.desc}</div>`;
     }
@@ -370,6 +465,7 @@ function renderLearning() {
     card.style.transitionDelay = `${i * 0.1}s`;
 
     card.innerHTML = `
+      <div class="card-spotlight"></div>
       <div class="learn-status ${l.statusCls}">
         <span class="status-dot"></span>
         ${l.status}
@@ -532,6 +628,10 @@ function initScrollReveal() {
                 bar.style.width = bar.dataset.progress + "%";
               }, 300);
             });
+
+            // One-shot glitch-in flourish for section titles
+            const title = el.classList.contains("section-title") ? el : el.querySelector(".section-title");
+            if (title) title.classList.add("glitch-in");
           }, delay);
 
           observer.unobserve(el);
@@ -650,20 +750,26 @@ function initCardTilt() {
 }
 
 
-/* C6. CUSTOM CURSOR GLOW ──────────────────────────────────────────*/
+/* C6. CUSTOM CURSOR — ambient glow + lagging ring + instant dot ───*/
 function initCursorGlow() {
   const glow = document.getElementById("cursorGlow");
+  const ring = document.getElementById("cursorRing");
+  const dot  = document.getElementById("cursorDot");
   if (!glow || window.innerWidth < 900) {
     if (glow) glow.style.display = "none";
+    if (ring) ring.style.display = "none";
+    if (dot)  dot.style.display  = "none";
     return;
   }
 
   let mouseX = 0, mouseY = 0;
   let glowX  = 0, glowY  = 0;
+  let ringX  = 0, ringY  = 0;
 
   window.addEventListener("mousemove", e => {
     mouseX = e.clientX;
     mouseY = e.clientY;
+    if (dot) { dot.style.left = mouseX + "px"; dot.style.top = mouseY + "px"; }
   }, { passive: true });
 
   function animateCursor() {
@@ -671,9 +777,189 @@ function initCursorGlow() {
     glowY += (mouseY - glowY) * 0.08;
     glow.style.left = glowX + "px";
     glow.style.top  = glowY + "px";
+
+    if (ring) {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      ring.style.left = ringX + "px";
+      ring.style.top  = ringY + "px";
+    }
     requestAnimationFrame(animateCursor);
   }
   animateCursor();
+
+  // Scale the ring up over anything interactive
+  if (ring) {
+    const HOVER_SELECTOR = "a, button, .project-card, .ai-card, .learn-card, .skill-card, input, textarea";
+    document.addEventListener("mouseover", e => {
+      if (e.target.closest(HOVER_SELECTOR)) ring.classList.add("hovering");
+    });
+    document.addEventListener("mouseout", e => {
+      if (e.target.closest(HOVER_SELECTOR)) ring.classList.remove("hovering");
+    });
+  }
+}
+
+
+/* C6b. BOOT PRELOADER — terminal-style intro sequence ─────────────*/
+function initPreloader(onComplete) {
+  const preloader = document.getElementById("preloader");
+  const log       = document.getElementById("preloaderLog");
+  const bar       = document.getElementById("preloaderBar");
+  const pct       = document.getElementById("preloaderPct");
+
+  if (!preloader || !log || !bar || !pct) {
+    onComplete && onComplete();
+    return;
+  }
+
+  const LINES = [
+    "> booting portfolio.sys ...",
+    "> loading react runtime ...",
+    "> connecting to KAI agent ...",
+    "> render pipeline ready",
+  ];
+
+  let lineIndex = 0;
+  let count = 0;
+  const DURATION = 1400;
+  const start = performance.now();
+
+  function typeNextLine() {
+    if (lineIndex >= LINES.length) return;
+    const p = document.createElement("div");
+    p.className = "pl-line";
+    p.textContent = LINES[lineIndex];
+    log.appendChild(p);
+    lineIndex++;
+    setTimeout(typeNextLine, DURATION / LINES.length);
+  }
+  typeNextLine();
+
+  function tick(now) {
+    const elapsed = now - start;
+    count = Math.min(100, Math.floor((elapsed / DURATION) * 100));
+    bar.style.width = count + "%";
+    pct.textContent = String(count).padStart(2, "0") + "%";
+
+    if (elapsed < DURATION) {
+      requestAnimationFrame(tick);
+    } else {
+      bar.style.width = "100%";
+      pct.textContent = "100%";
+      setTimeout(finish, 250);
+    }
+  }
+  requestAnimationFrame(tick);
+
+  function finish() {
+    preloader.classList.add("done");
+    document.documentElement.classList.remove("is-booting");
+    document.body.classList.remove("is-booting");
+    onComplete && onComplete();
+    setTimeout(() => preloader.remove(), 700);
+  }
+}
+
+
+/* C6d. SCROLL PROGRESS BAR + HUD ───────────────────────────────────*/
+function initScrollProgress() {
+  const bar = document.getElementById("scrollProgress");
+  const hudPct = document.getElementById("hudScrollPct");
+  const hudWidget = document.getElementById("hudWidget");
+  const footer = document.getElementById("footer");
+
+  function update() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+    if (bar) bar.style.width = pct + "%";
+    if (hudPct) hudPct.textContent = pct;
+
+    // Fade the HUD out before it overlaps the footer logo
+    if (hudWidget && footer) {
+      const footerTop = footer.getBoundingClientRect().top;
+      const nearFooter = footerTop < window.innerHeight - 40;
+      hudWidget.style.opacity = nearFooter ? "0" : "";
+      hudWidget.style.pointerEvents = nearFooter ? "none" : "";
+    }
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+
+/* C6e. HUD CLOCK + REVEAL ──────────────────────────────────────────*/
+function initHud() {
+  const widget = document.getElementById("hudWidget");
+  const clock  = document.getElementById("hudClock");
+  if (!widget) return;
+
+  setTimeout(() => widget.classList.add("is-visible"), 1800);
+
+  function tick() {
+    if (clock) clock.textContent = new Date().toLocaleTimeString("en-GB");
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+
+/* C6f. CARD SPOTLIGHT — cursor-follow glow on hoverable cards ─────*/
+function initCardSpotlight() {
+  if (window.innerWidth < 900) return;
+  const cards = document.querySelectorAll(".project-card, .ai-card, .learn-card");
+  cards.forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / rect.width) * 100;
+      const my = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty("--mx", mx + "%");
+      card.style.setProperty("--my", my + "%");
+    });
+  });
+}
+
+
+/* C6g. MAGNETIC BUTTONS — subtle cursor-pull on primary CTAs ──────*/
+function initMagneticButtons() {
+  if (window.innerWidth < 900) return;
+  document.querySelectorAll(".btn-primary, .btn-ghost, .btn-nav").forEach(btn => {
+    btn.addEventListener("mousemove", e => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.35}px)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
+
+/* C6h. STAT COUNT-UP — animates hero stat numbers once on load ────*/
+function initStatCountUp() {
+  document.querySelectorAll(".hstat-num").forEach(el => {
+    const raw = el.textContent.trim();
+    const match = raw.match(/\d+/);
+    if (!match) return; // leaves non-numeric values (e.g. "∞") untouched
+
+    const target = parseInt(match[0], 10);
+    const prefix = raw.slice(0, match.index);
+    const suffix = raw.slice(match.index + match[0].length);
+    const duration = 1200;
+    const start = performance.now();
+
+    function frame(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = prefix + Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(frame);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(frame);
+  });
 }
 
 
@@ -751,6 +1037,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAICards();
   renderSkills();
   renderLearning();
+  renderEducation();
 
   // 2. Scroll reveal (must run AFTER render so [data-reveal] elements exist)
   initScrollReveal();
@@ -760,6 +1047,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initCursorGlow();
   initProgressBars();
+  initScrollProgress();
+  initHud();
+  initCardSpotlight();
+  initMagneticButtons();
 
   // 4. Canvas (hero animation)
   initHeroCanvas();
@@ -769,4 +1060,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. Immediately reveal nav (already visible on load)
   document.querySelector("#navbar")?.classList.add("is-visible");
+
+  // 7. Boot sequence — stat count-up fires once it completes
+  initPreloader(() => {
+    initStatCountUp();
+  });
 });

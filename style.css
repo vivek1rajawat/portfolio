@@ -822,6 +822,11 @@ ul { list-style: none; }
 }
 .ai-detail-val { font-size: 0.875rem; color: var(--text-1); }
 
+/* Education & Beyond grid only has 2 cards (1 flagship + 1 regular) — stack full-width instead of a fixed 3-col track that leaves a gap */
+#educationGrid { grid-template-columns: 1fr; }
+#educationGrid .ai-card:not(.ai-flagship) { display: flex; align-items: center; gap: 1.75rem; }
+#educationGrid .ai-card:not(.ai-flagship) .ai-card-icon { margin-bottom: 0; flex-shrink: 0; }
+
 
 /* ═══════════════════════════════════════════════════════════════════
   11. SKILLS SECTION
@@ -1340,4 +1345,360 @@ ul { list-style: none; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .ai-details-grid { grid-template-columns: 1fr; }
   .hero-badge { font-size: 0.65rem; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   19. FUTURISTIC UI LAYER — 2050 boot sequence, HUD, cursor, scanlines
+   ★ Additive layer: overlays / decorates the existing design system
+     without altering section layouts above.
+═══════════════════════════════════════════════════════════════════ */
+
+/* Lock scroll while the boot sequence plays */
+html.is-booting, body.is-booting { overflow: hidden; height: 100%; }
+
+/* ── 19.1 PRELOADER — terminal boot sequence ─────────────────────── */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--bg-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s var(--ease-out), visibility 0s linear 0.6s;
+}
+.preloader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+  animation: preloaderGridPulse 3s ease infinite;
+}
+@keyframes preloaderGridPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.preloader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 82vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.preloader-log {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--cyan);
+  letter-spacing: 0.03em;
+  min-height: 6.2em;
+  line-height: 1.55;
+}
+.preloader-log .pl-line { opacity: 0; animation: plLineIn 0.35s ease forwards; }
+.preloader-log .pl-line.done { color: var(--text-3); }
+.preloader-log .pl-cursor {
+  display: inline-block;
+  width: 7px; height: 1em;
+  background: var(--cyan);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: plCursorBlink 0.8s step-end infinite;
+}
+@keyframes plLineIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes plCursorBlink { 50% { opacity: 0; } }
+
+.preloader-bar-wrap {
+  width: 100%;
+  height: 2px;
+  background: var(--border-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.preloader-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--grad-main);
+  box-shadow: 0 0 12px var(--cyan-mid);
+  transition: width 0.25s linear;
+}
+
+.preloader-pct {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+.preloader-corner {
+  position: absolute;
+  width: 28px; height: 28px;
+  border: 1px solid var(--border-3);
+  opacity: 0.6;
+}
+.preloader-corner.tl { top: 24px; left: 24px; border-right: none; border-bottom: none; }
+.preloader-corner.tr { top: 24px; right: 24px; border-left: none; border-bottom: none; }
+.preloader-corner.bl { bottom: 24px; left: 24px; border-right: none; border-top: none; }
+.preloader-corner.br { bottom: 24px; right: 24px; border-left: none; border-top: none; }
+
+/* ── 19.2 SCROLL PROGRESS BAR ────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--grad-main);
+  box-shadow: 0 0 10px var(--cyan-mid), 0 0 2px var(--cyan);
+  z-index: 1200;
+  transition: width 0.1s linear;
+}
+
+/* ── 19.3 SCANLINE OVERLAY ────────────────────────────────────────── */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.012) 0px,
+    rgba(255,255,255,0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* ── 19.4 CUSTOM CURSOR SYSTEM ────────────────────────────────────── */
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
+  border: 1px solid var(--cyan-mid);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1100;
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out),
+              border-color 0.25s, background 0.25s, opacity 0.3s;
+  will-change: transform;
+}
+.cursor-ring.hovering {
+  width: 56px; height: 56px;
+  background: var(--cyan-dim);
+  border-color: var(--cyan);
+}
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 5px; height: 5px;
+  background: var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1101;
+  box-shadow: 0 0 8px var(--cyan);
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+@media (max-width: 900px) {
+  .cursor-ring, .cursor-dot { display: none; }
+}
+
+/* ── 19.5 HUD WIDGET — fixed status readout ──────────────────────── */
+.hud-widget {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  background: rgba(7,7,15,0.55);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-md);
+  padding: 0.7rem 0.9rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.hud-widget.is-visible { opacity: 1; transform: translateY(0); }
+.hud-row { display: flex; align-items: center; gap: 0.45rem; text-transform: uppercase; }
+.hud-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(0,229,160,0.5);
+  animation: badgePulse 2.5s ease infinite;
+}
+.hud-clock { color: var(--text-2); letter-spacing: 0.1em; }
+.hud-scroll span { color: var(--cyan); }
+@media (max-width: 640px) {
+  .hud-widget { display: none; }
+}
+
+/* ── 19.6 HERO HUD CORNER FRAME + SCAN SWEEP ─────────────────────── */
+.hero-corner {
+  position: absolute;
+  width: 34px; height: 34px;
+  z-index: 2;
+  border: 1px solid var(--cyan-mid);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hero-corner.tl { top: 5.5rem; left: 1.5rem; border-right: none; border-bottom: none; }
+.hero-corner.tr { top: 5.5rem; right: 1.5rem; border-left: none; border-bottom: none; }
+.hero-corner.bl { bottom: 1.5rem; left: 1.5rem; border-right: none; border-top: none; }
+.hero-corner.br { bottom: 1.5rem; right: 1.5rem; border-left: none; border-top: none; }
+@media (max-width: 640px) { .hero-corner { display: none; } }
+
+.hero-scan-sweep {
+  position: absolute;
+  left: 0; right: 0;
+  height: 120px;
+  top: -120px;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent, rgba(0,212,255,0.05), transparent);
+  animation: heroScanSweep 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes heroScanSweep {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(calc(100vh + 120px)); }
+}
+
+/* Flowing shimmer on gradient headline text */
+.hero-title .gradient-text,
+.section-title .gradient-text {
+  background-size: 200% auto;
+  animation: shimmerText 5s linear infinite;
+}
+@keyframes shimmerText {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ── 19.7 SECTION TITLE GLITCH-IN (one-shot on scroll reveal) ────── */
+.section-title.glitch-in { animation: titleGlitchIn 0.7s var(--ease-out) both; }
+@keyframes titleGlitchIn {
+  0%   { opacity: 0; transform: translate3d(0,10px,0); filter: blur(4px); }
+  40%  { opacity: 1; text-shadow: -2px 0 var(--cyan), 2px 0 var(--violet); filter: blur(0); }
+  55%  { text-shadow: 2px 0 var(--cyan), -2px 0 var(--violet); }
+  70%  { text-shadow: -1px 0 var(--cyan), 1px 0 var(--violet); }
+  100% { opacity: 1; transform: translate3d(0,0,0); text-shadow: none; }
+}
+
+/* ── 19.8 CARD SPOTLIGHT — cursor-follow glow on hoverable cards ──── */
+.project-card, .ai-card, .learn-card, .skill-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+.project-card, .ai-card, .learn-card {
+  isolation: isolate;
+}
+.project-card > .card-spotlight,
+.ai-card > .card-spotlight,
+.learn-card > .card-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mx) var(--my), rgba(0,212,255,0.09), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.project-card:hover > .card-spotlight,
+.ai-card:hover > .card-spotlight,
+.learn-card:hover > .card-spotlight {
+  opacity: 1;
+}
+.project-card > *:not(.card-spotlight),
+.ai-card > *:not(.card-spotlight),
+.learn-card > *:not(.card-spotlight) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 19.9 ANIMATED CONIC BORDER — featured / flagship cards ──────── */
+.project-card.featured, .ai-card.ai-flagship {
+  position: relative;
+}
+.project-card.featured::after, .ai-card.ai-flagship::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--spin-angle, 0deg), var(--cyan), var(--violet), var(--amber), var(--cyan));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: spinConic 6s linear infinite;
+}
+.project-card.featured:hover::after, .ai-card.ai-flagship:hover::before {
+  opacity: 0.7;
+}
+@property --spin-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spinConic {
+  from { --spin-angle: 0deg; }
+  to   { --spin-angle: 360deg; }
+}
+
+/* ── 19.10 MAGNETIC BUTTONS ───────────────────────────────────────── */
+.btn { will-change: transform; }
+
+/* ── 19.11 CUSTOM SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--cyan-mid), var(--violet-mid));
+  border-radius: 999px;
+  border: 2px solid var(--bg-base);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(var(--cyan), var(--violet)); }
+html { scrollbar-color: var(--cyan-mid) var(--bg-base); scrollbar-width: thin; }
+
+/* ── 19.12 COUNT-UP READY STATE (avoid flash of final number pre-animation) ── */
+.hstat-num[data-count] { font-variant-numeric: tabular-nums; }
+
+/* Respect reduced-motion preference across the new effects */
+@media (prefers-reduced-motion: reduce) {
+  .preloader, .preloader::before, .hero-scan-sweep, .scanline-overlay,
+  .hero-title .gradient-text, .section-title .gradient-text,
+  .project-card.featured::after, .ai-card.ai-flagship::before,
+  .badge-pulse, .hud-dot {
+    animation: none !important;
+  }
+  .cursor-ring, .cursor-dot { display: none; }
 }

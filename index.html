@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivek Rajawat — Full Stack MERN & AI Developer</title>
-  <meta name="description" content="Full Stack MERN Developer specializing in Generative AI, scalable systems, and modern web experiences." />
+  <title>Vivek Rajawat — MERN Full-Stack Developer & AI Systems</title>
+  <meta name="description" content="Final-year ECE student and MERN Full-Stack Developer building AI agents, real-time systems, and cloud-deployed production applications." />
 
   <!-- ═══════════════════════════════════════════════════════════
        FONTS — Change these in Google Fonts if you want different typography
@@ -20,12 +20,50 @@
   <!-- Favicon (optional: replace with your own .ico or .png) -->
   <!-- <link rel="icon" type="image/png" href="assets/favicon.png" /> -->
 </head>
-<body>
+<body class="is-booting">
 
   <!-- ═══════════════════════════════════════════════════════════
-       CURSOR GLOW — follows mouse (desktop only)
+       BOOT PRELOADER — terminal-style intro sequence
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-log" id="preloaderLog"></div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-pct" id="preloaderPct">00%</div>
+    </div>
+    <div class="preloader-corner tl"></div>
+    <div class="preloader-corner tr"></div>
+    <div class="preloader-corner bl"></div>
+    <div class="preloader-corner br"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCROLL PROGRESS — thin neon bar pinned to viewport top
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCANLINE OVERLAY — subtle CRT/HUD sweep, decorative only
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CUSTOM CURSOR SYSTEM — glow (ambient) + ring (lag) + dot (instant)
   ═══════════════════════════════════════════════════════════ -->
   <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HUD WIDGET — fixed system status readout, bottom-left
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="hud-widget" id="hudWidget">
+    <div class="hud-row"><span class="hud-dot"></span><span>STATUS: ONLINE</span></div>
+    <div class="hud-row hud-clock" id="hudClock">00:00:00</div>
+    <div class="hud-row hud-scroll">SCROLL <span id="hudScrollPct">0</span>%</div>
+  </div>
 
   <!-- ═══════════════════════════════════════════════════════════
        NAVIGATION
@@ -40,6 +78,7 @@
         <li><a href="#ai-section" class="nav-link">AI Systems</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#learning" class="nav-link">Learning</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
@@ -59,6 +98,7 @@
         <li><a href="#ai-section" class="mob-link">AI Systems</a></li>
         <li><a href="#skills" class="mob-link">Skills</a></li>
         <li><a href="#learning" class="mob-link">Learning</a></li>
+        <li><a href="#education" class="mob-link">Education</a></li>
         <li><a href="#resume" class="mob-link">Resume</a></li>
         <li><a href="#contact" class="mob-link">Contact</a></li>
       </ul>
@@ -75,32 +115,39 @@
 
     <!-- Decorative grid overlay -->
     <div class="hero-grid-overlay"></div>
+    <div class="hero-scan-sweep" aria-hidden="true"></div>
+
+    <!-- HUD corner frame -->
+    <div class="hero-corner tl" aria-hidden="true"></div>
+    <div class="hero-corner tr" aria-hidden="true"></div>
+    <div class="hero-corner bl" aria-hidden="true"></div>
+    <div class="hero-corner br" aria-hidden="true"></div>
 
     <div class="hero-content">
       <!-- Status badge -->
       <div class="hero-badge" data-reveal>
         <span class="badge-pulse"></span>
-        Available for opportunities
+        Final-year @ Cambridge Institute of Technology · Open to opportunities
       </div>
 
       <!-- Main heading — edit each .hero-line separately -->
       <h1 class="hero-title" data-reveal data-delay="100">
         <span class="hero-line">Vivek Rajawat</span>
-        <span class="hero-line gradient-text">Full Stack MERN</span>
-        <span class="hero-line">& AI Developer</span>
+        <span class="hero-line gradient-text">MERN Full-Stack</span>
+        <span class="hero-line">Developer</span>
       </h1>
 
       <!-- Subheading -->
       <p class="hero-sub" data-reveal data-delay="200">
-        Building <em>scalable</em> and <em>intelligent</em> systems — where the JavaScript ecosystem meets Generative AI to create production-grade, impactful experiences.
+        I ship <em>independently deployed</em> full-stack applications spanning autonomous AI agents, real-time systems, and multi-cloud infrastructure, end to end across React, Node/Express/MongoDB, Docker, and AWS.
       </p>
 
       <!-- Typewriter tags -->
       <div class="hero-tags" data-reveal data-delay="300">
         <span class="htag">#MERN Stack</span>
-        <span class="htag htag-accent">#Generative AI</span>
+        <span class="htag htag-accent">#LLM Agents</span>
+        <span class="htag">#Docker · AWS ECS</span>
         <span class="htag">#DSA</span>
-        <span class="htag">#System Design</span>
       </div>
 
       <!-- CTA Buttons -->
@@ -121,9 +168,11 @@
 
     <!-- Hero floating stats (bottom right) -->
     <div class="hero-float-stats">
-      <div class="hstat"><span class="hstat-num">10+</span><span class="hstat-label">Projects</span></div>
+      <div class="hstat"><span class="hstat-num">4</span><span class="hstat-label">Deployed Apps</span></div>
       <div class="hstat-div"></div>
-      <div class="hstat"><span class="hstat-num">∞</span><span class="hstat-label">Problems Solved</span></div>
+      <div class="hstat"><span class="hstat-num">1</span><span class="hstat-label">Autonomous AI Agent</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-num">2027</span><span class="hstat-label">Graduating</span></div>
     </div>
   </section>
 
@@ -181,19 +230,19 @@
        AI SYSTEMS SECTION
        AI card data is in script.js → AI_CARDS array
   ═══════════════════════════════════════════════════════════ -->
-  <!-- <section id="ai-section" class="section section-dark">
+  <section id="ai-section" class="section section-dark">
     <div class="ai-bg-glow"></div>
     <div class="section-inner">
       <div class="section-header" data-reveal>
         <p class="eyebrow">// intelligence layer</p>
-        <h2 class="section-title">AI Systems <span class="gradient-text">&amp; Learning</span></h2>
-        <p class="section-desc">Generative AI is the paradigm shift of our era. I build systems that think, analyze, and augment human capability using modern LLM tooling.</p>
-      </div> -->
+        <h2 class="section-title">AI Systems <span class="gradient-text">&amp; Agents</span></h2>
+        <p class="section-desc">Generative AI is the paradigm shift of our era. I build systems that reason over live data and take real action, not just generate text.</p>
+      </div>
 
       <!-- AI cards injected by script.js -->
-      <!-- <div class="ai-grid" id="aiGrid"></div>
+      <div class="ai-grid" id="aiGrid"></div>
     </div>
-  </section> -->
+  </section>
 
   <!-- ═══════════════════════════════════════════════════════════
        SKILLS SECTION
@@ -230,6 +279,22 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════
+       EDUCATION & BEYOND SECTION
+       Data is in script.js → EDUCATION array
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="education" class="section">
+    <div class="section-inner">
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">// background</p>
+        <h2 class="section-title">Education <span class="gradient-text">&amp; Beyond</span></h2>
+        <p class="section-desc">Where I come from, and what keeps my mind sharp outside a code editor.</p>
+      </div>
+
+      <div class="ai-grid" id="educationGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
        RESUME SECTION
        Edit: resume-name, resume-role, download link href
   ═══════════════════════════════════════════════════════════ -->
@@ -246,24 +311,22 @@
           <div>
             <!-- ★ EDIT YOUR NAME & ROLE HERE -->
             <div class="resume-name">Vivek Rajawat</div>
-            <div class="resume-role">Full Stack MERN Developer · Generative AI Specialist · DSA Enthusiast</div>
+            <div class="resume-role">MERN Full-Stack Developer · React.js · Node.js/Express · MongoDB · OpenAI API</div>
             <div class="resume-tags">
-              <span class="rtag">JavaScript</span>
-              <span class="rtag">React</span>
+              <span class="rtag">React.js</span>
               <span class="rtag">Node.js</span>
               <span class="rtag">MongoDB</span>
-              <span class="rtag rtag-ai">Generative AI</span>
+              <span class="rtag">Docker · AWS ECS</span>
+              <span class="rtag rtag-ai">LLM Agents</span>
             </div>
           </div>
         </div>
         <div class="resume-right">
-          <!-- ★ REPLACE href="#" WITH YOUR ACTUAL RESUME PDF LINK -->
-          <a href="Vivek_Rajawat_Resume_Final (1) (1).pdf" class="btn btn-primary" download>
+          <a href="Vivek_Rajawat_Resume.pdf" class="btn btn-primary" download>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download PDF
           </a>
-          <!-- ★ REPLACE href="#" WITH YOUR RESUME PREVIEW LINK -->
-          <a href="Vivek_Rajawat_Resume_Final (1) (1).pdf" class="btn btn-ghost" target="_blank">Preview Online</a>
+          <a href="Vivek_Rajawat_Resume.pdf" class="btn btn-ghost" target="_blank">Preview Online</a>
         </div>
       </div>
     </div>
